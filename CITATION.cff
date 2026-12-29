@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: >-
+  If you use the code, the notebooks, the exercises or the videos of this
+  repository, please cite the paper below.
+title: "The Graph Laplacian at Work — companion repository"
+type: software
+authors:
+  - family-names: Oliva
+    given-names: Gabriele
+    affiliation: "Università Campus Bio-Medico di Roma"
+    website: "https://coseritylab.it"
+repository-code: "https://github.com/GabrieleOliva/laplacian-at-work"
+license: MIT
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Oliva
+      given-names: Gabriele
+      affiliation: "Università Campus Bio-Medico di Roma"
+  title: "The Graph Laplacian at Work: One Least-Squares Problem Behind Consensus, Graph Drawing, Clustering and Decision Making"
+  journal: "SICE Journal of Control, Measurement, and System Integration"
+  status: in-press
+  notes: "Accepted, to appear."

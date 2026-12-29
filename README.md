@@ -4,11 +4,19 @@ Companion repository of the tutorial paper
 
 > G. Oliva, *The Graph Laplacian at Work: One Least-Squares Problem Behind
 > Consensus, Graph Drawing, Clustering and Decision Making*, SICE Journal of
-> Control, Measurement, and System Integration (submitted).
+> Control, Measurement, and System Integration, accepted, to appear.
+
+by [Gabriele Oliva](https://coseritylab.it) (Università Campus Bio-Medico di
+Roma, [coseritylab.it](https://coseritylab.it)).
 
 It contains the code that generates every number and every figure of the
-paper, one Jupyter notebook per section, and a set of exercises. It is
-self-contained: nothing outside this folder is needed.
+paper, one Jupyter notebook per section, a set of exercises, and five short
+silent videos that walk through the theory. It is self-contained: nothing
+outside this folder is needed.
+
+> **If this repository is useful to you** — in a course, a thesis or a paper —
+> please cite the paper (see [How to cite](#how-to-cite)). It is the simplest
+> way to say thanks, and it keeps the material alive.
 
 ## The idea in one line
 
@@ -61,6 +69,23 @@ experiments, keyed to the sections of the paper. Exercises marked **[code]**
 build on the notebooks. Solutions are available to instructors from the
 author.
 
+## Videos
+
+Five silent explainers (1280×720, 2–4 minutes each, captions and formulas on
+screen), one for the common problem and one per application. Each follows
+the paper step by step, with the same graphs and the same numbers.
+
+| video | paper | what it shows |
+|---|---|---|
+| `v0_one_problem.mp4` | Sec. 2, 7 | edge differences, the master problem, the local flow, Table 2 filling up, λ₂ everywhere |
+| `v1_consensus.mp4` | Sec. 3 | conservation of the sum, eigenmodes dying out, the rate e^(−λ₂t) |
+| `v2_drawing.mp4` | Sec. 4 | collapse without constraints, Tutte's anchored layout, Hall's eigenvector layout |
+| `v3_clustering.mp4` | Sec. 5 | normalized cut, its relaxation, spectral embedding, eigengap, haemoglobin chains |
+| `v4_ahp.mp4` | Sec. 6 | ratios to differences, Theorem 6.1, the distributed iteration, Kendall τ |
+
+They are generated from the scripts in `videos/` with `make videos` (needs
+`matplotlib` and `ffmpeg`).
+
 ## The four examples
 
 | Section | graph | n | m | λ₂(L) | why this one |
@@ -99,6 +124,7 @@ author.
 │   ├── pgfstyles.tex        shared styles and colour palette
 │   └── figures.tex          standalone driver: draws all five figures from data/
 ├── notebooks/               one notebook per section
+├── videos/                  the five explainer videos and the scripts that render them
 └── exercises/               exercises.tex and exercises.pdf
 ```
 
@@ -121,6 +147,7 @@ make data        # regenerate data/*.csv and data/results.json
 make figures     # draw the five figures of the paper from data/ (needs LaTeX)
 make exercises   # rebuild exercises/exercises.pdf (needs LaTeX)
 make notebooks   # run every notebook headless, as a test (needs Jupyter)
+make videos      # render the five explainer videos (needs matplotlib and ffmpeg)
 ```
 
 The only dependencies of `code/` are `numpy`, `scipy` and `networkx`
@@ -129,6 +156,24 @@ The only dependencies of `code/` are `numpy`, `scipy` and `networkx`
 reproduced byte for byte with Python 3.14.2, NumPy 2.4.1, SciPy 1.18.0 and
 NetworkX 3.6.1; other BLAS/LAPACK builds may change the last digits of some
 floating-point values (about 1e-15 relative), never the figures.
+
+## How to cite
+
+If you use the code, the notebooks, the exercises or the videos, please cite:
+
+```bibtex
+@article{oliva_laplacian_at_work,
+  author  = {Gabriele Oliva},
+  title   = {The Graph Laplacian at Work: One Least-Squares Problem Behind
+             Consensus, Graph Drawing, Clustering and Decision Making},
+  journal = {SICE Journal of Control, Measurement, and System Integration},
+  note    = {Accepted, to appear},
+  year    = {2027}
+}
+```
+
+GitHub's **Cite this repository** button (from `CITATION.cff`) gives the same
+reference in APA and BibTeX.
 
 ## License
 

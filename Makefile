@@ -2,7 +2,7 @@
 PY ?= python3
 JUPYTER ?= jupyter
 
-.PHONY: all data figures exercises notebooks clean
+.PHONY: all data figures exercises notebooks videos clean
 
 all: data exercises
 
@@ -25,6 +25,12 @@ notebooks:
 	@for nb in notebooks/*.ipynb; do \
 	    echo "running $$nb"; \
 	    $(JUPYTER) nbconvert --to notebook --execute --stdout "$$nb" > /dev/null || exit 1; \
+	done
+
+# the five explainer videos (needs matplotlib and ffmpeg)
+videos:
+	cd videos && for v in v0_one_problem v1_consensus v2_drawing v3_clustering v4_ahp; do \
+	    $(PY) $$v.py $$v.mp4 || exit 1; \
 	done
 
 clean:
