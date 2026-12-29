@@ -68,8 +68,10 @@ def _plain(text):
 
 AUTHOR = "Gabriele Oliva"
 SITE = "coseritylab.it"
-SERIES = ["One least-squares problem", "Average consensus", "Laplacian graph drawing",
-          "Spectral clustering", "Ranking from sparse pairwise comparisons"]
+SERIES = ["Graphs and their matrices", "One least-squares problem", "Average consensus",
+          "Laplacian graph drawing", "Spectral clustering",
+          "Ranking from sparse pairwise comparisons"]
+SERIES_TAG = {0: "introduction", 1: "overview"}     # the others: video k of 4
 
 
 def _backdrop_graph(seed=3, n=90, aspect=W / H):
@@ -206,8 +208,12 @@ class Frame:
 
 def title_segment(frame, name, subtitle):
     k = SERIES.index(name) if name in SERIES else None
-    tag = (f"{TITLE}  \u00b7  video {k} of {len(SERIES) - 1}" if k else
-           f"{TITLE}  \u00b7  overview") if k is not None else TITLE
+    if k is None:
+        tag = TITLE
+    elif k in SERIES_TAG:
+        tag = f"{TITLE}  \u00b7  {SERIES_TAG[k]}"
+    else:
+        tag = f"{TITLE}  \u00b7  video {k - 1} of {len(SERIES) - 2}"
     def draw(s):
         # the backdrop graph runs consensus: random colours smooth out
         frame.set_card(tag, name, subtitle, f"{AUTHOR}  \u00b7  {SITE}", URL,

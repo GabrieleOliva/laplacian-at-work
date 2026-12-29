@@ -10,7 +10,7 @@ by [Gabriele Oliva](https://coseritylab.it) (Università Campus Bio-Medico di
 Roma, [coseritylab.it](https://coseritylab.it)).
 
 It contains the code that generates every number and every figure of the
-paper, one Jupyter notebook per section, a set of exercises, and five short
+paper, one Jupyter notebook per section, a set of exercises, and six short
 silent videos that walk through the theory. It is self-contained: nothing
 outside this folder is needed.
 
@@ -71,12 +71,14 @@ author.
 
 ## Videos
 
-Five silent explainers (1280×720, 2–4 minutes each, captions and formulas on
-screen), one for the common problem and one per application. Each follows
+Six silent explainers (1280×720, 2–4 minutes each, captions and formulas on
+screen): an introduction to the notation, one for the common problem and one
+per application. Each follows
 the paper step by step, with the same graphs and the same numbers.
 
 | video | paper | what it shows |
 |---|---|---|
+| `v00_graphs.mp4` | Sec. 2.1 | graphs, adjacency, degree, Laplacian, principal submatrices, incidence, the quadratic form, the spectrum in brief |
 | `v0_one_problem.mp4` | Sec. 2, 7 | edge differences, the master problem, the local flow, Table 2 filling up, λ₂ everywhere |
 | `v1_consensus.mp4` | Sec. 3 | conservation of the sum, eigenmodes dying out, the rate e^(−λ₂t) |
 | `v2_drawing.mp4` | Sec. 4 | collapse without constraints, Tutte's anchored layout, Hall's eigenvector layout |
@@ -124,7 +126,7 @@ They are generated from the scripts in `videos/` with `make videos` (needs
 │   ├── pgfstyles.tex        shared styles and colour palette
 │   └── figures.tex          standalone driver: draws all five figures from data/
 ├── notebooks/               one notebook per section
-├── videos/                  the five explainer videos and the scripts that render them
+├── videos/                  the six explainer videos and the scripts that render them
 └── exercises/               exercises.tex and exercises.pdf
 ```
 
@@ -147,7 +149,7 @@ make data        # regenerate data/*.csv and data/results.json
 make figures     # draw the five figures of the paper from data/ (needs LaTeX)
 make exercises   # rebuild exercises/exercises.pdf (needs LaTeX)
 make notebooks   # run every notebook headless, as a test (needs Jupyter)
-make videos      # render the five explainer videos (needs matplotlib and ffmpeg)
+make videos      # render the six explainer videos (needs matplotlib and ffmpeg)
 ```
 
 The only dependencies of `code/` are `numpy`, `scipy` and `networkx`
