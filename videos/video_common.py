@@ -177,13 +177,31 @@ class Frame:
         self.formula.set_text("")
         self._show_card(True)
         self.c_tag.set_text(tag)
+        if len(title) > 30 and "\n" not in title:       # long title: two lines
+            cut = min((i for i, ch in enumerate(title) if ch == " "),
+                      key=lambda i: abs(i - len(title) / 2))
+            title = title[:cut] + "\n" + title[cut + 1:]
         self.c_title.set_text(title)
-        self.c_title.set_fontsize(34 if len(title) < 30 else 28)
+        self.c_title.set_fontsize(34 if "\n" not in title else 30)
+        self.c_title.set_linespacing(1.15)
+        two = "\n" in title
+        self.c_title.set_y(0.605 if two else 0.585)
+        self.c_sub.set_y(0.470 if two else 0.49)
         self.c_sub.set_text(sub)
         self.c_sub.set_fontsize(19 if "\n" not in sub else 16)
         self.c_author.set_text(author)
         self.c_url.set_text(url)
+        self._fit_in_panel()
         self._bg_state(t)
+
+    def _fit_in_panel(self, margin=0.05):
+        """Shrink any card text that would not fit inside the white panel."""
+        renderer = self.fig.canvas.get_renderer()
+        limit = (self._panel.get_width() - 2 * margin) * self.fig.bbox.width
+        for txt in (self.c_tag, self.c_title, self.c_sub, self.c_author, self.c_url):
+            while (txt.get_text() and txt.get_fontsize() > 8
+                   and txt.get_window_extent(renderer).width > limit):
+                txt.set_fontsize(txt.get_fontsize() - 1)
 
 
 def title_segment(frame, name, subtitle):
